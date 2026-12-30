@@ -44,6 +44,9 @@ pub const FLOW_PAGE: &str = "flow";
 pub const FLOW_BACK_FORWARD: &str = "flowBackForwardButtons";
 /// Flow: panes never scroll out of view, and a double click expands one.
 pub const FLOW_FIT_PANES: &str = "flowFitPanes";
+
+/// Flow on macOS: a title bar above the panes, so no tab sits where macOS resizes the window.
+pub const FLOW_TITLE_BAR: &str = "flowTitleBar";
 /// Whether the window's own X asks first in Flow while panes are open.
 pub const FLOW_ASK_BEFORE_WINDOW_CLOSE: &str = "flowAskBeforeWindowClose";
 

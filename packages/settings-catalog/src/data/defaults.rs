@@ -1051,6 +1051,8 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     (crate::pages::FLOW_BACK_FORWARD, J::Bool(false)),
     // Flow keeps every pane in view (pages/flow.rs).
     (crate::pages::FLOW_FIT_PANES, J::Bool(false)),
+    // Flow has a title bar above its panes (pages/flow.rs).
+    (crate::pages::FLOW_TITLE_BAR, J::Bool(false)),
     // The X in the window's corner asks first (pages/flow.rs).
     (crate::pages::FLOW_ASK_BEFORE_WINDOW_CLOSE, J::Bool(true)),
     ("gxAirEnabled", J::Bool(false)),

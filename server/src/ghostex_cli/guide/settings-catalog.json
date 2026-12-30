@@ -11668,6 +11668,18 @@
       "agentWritable": true
     },
     {
+      "key": "flowTitleBar",
+      "title": "Title bar above the panes",
+      "subtitle": "macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it.",
+      "tab": "flow",
+      "tabTitle": "Flow",
+      "section": "flow",
+      "sectionTitle": "Flow",
+      "type": "boolean",
+      "default": false,
+      "agentWritable": true
+    },
+    {
       "key": "flowAskBeforeWindowClose",
       "title": "Ask before closing the window",
       "subtitle": "With a pane in view, the X in the window's corner asks if you mean the window or only the pane. Alt+F4 and the taskbar close the window at once.",

@@ -813,6 +813,7 @@ pub fn search_keywords(key: &str) -> &'static [&'static str] {
             "close button",
             "x button",
         ],
+        crate::pages::FLOW_TITLE_BAR => &["title bar", "double click", "window", "drag"],
         crate::pages::FLOW_FIT_PANES => &[
             "resize",
             "scroll",

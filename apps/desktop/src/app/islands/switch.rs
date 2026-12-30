@@ -8,9 +8,10 @@ use ghostex_gx_core::{ProjectKey, SessionKey};
 use ghostex_islands_core::{ContentId, LaneId, TileId};
 use ghostex_settings_catalog::built_in_extensions::ISLANDS;
 use ghostex_settings_catalog::flow;
+use gpui::prelude::FluentBuilder as _;
 use gpui::{
     AnyElement, App, AppContext as _, Context, Entity, InteractiveElement as _, IntoElement as _,
-    ParentElement as _, Styled as _, Task, Window, div,
+    ParentElement as _, Styled as _, Task, Window, div, px,
 };
 use serde_json::Value;
 
@@ -197,6 +198,9 @@ impl Islands {
         }
     }
 }
+
+/// The height of macOS's own title bar, in the screen's points.
+const TITLE_BAR_HEIGHT: f32 = 32.0;
 
 impl GhostexGpuiApp {
     pub(crate) fn islands_on(&self) -> bool {
@@ -635,11 +639,16 @@ impl GhostexGpuiApp {
                 app.run_asked_island_slot(window, cx)
             });
         }
+        // CDXC:Islands 2026-12-30 DECISION:
+        // User: a title bar above the panes, as a switch in Settings. macOS resizes the window on a double click anywhere in that strip, so a tab must not sit in it.
+        let title_bar = cfg!(target_os = "macos") && super::fit_panes::title_bar_on();
         let place = Place {
             left,
             margin: crate::app::helpers::WORK_AREA_FRAME_MARGIN,
             to_come: self.work_area_edge_to_come(left),
-            lights: notch.map(|notch| (left + notch.width, notch.height)),
+            lights: notch
+                .filter(|_| !title_bar)
+                .map(|notch| (left + notch.width, notch.height)),
             caption,
         };
         let open_menu_trigger = self
@@ -687,8 +696,26 @@ impl GhostexGpuiApp {
         div()
             .relative()
             .size_full()
+            .flex()
+            .flex_col()
             .on_drag_move::<SidebarDrag>(cx.listener(Self::row_moved))
-            .child(stage.cached(gpui::StyleRefinement::default().size_full()))
+            .when(title_bar, |place| {
+                // It moves the window. The double click is left to macOS, which already answers it here.
+                place.child(
+                    crate::app::render::window_drag_region::window_move_region(
+                        div().id("islands-title-bar"),
+                    )
+                    .flex_none()
+                    .w_full()
+                    .h(px(TITLE_BAR_HEIGHT / cx.zoom())),
+                )
+            })
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .child(stage.cached(gpui::StyleRefinement::default().size_full())),
+            )
             .child(drawn)
             .children(window_buttons)
             .children(menu)

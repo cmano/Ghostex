@@ -87,6 +87,11 @@ pub(crate) fn window_drag_region<E: InteractiveElement>(element: E) -> E {
     drag_region(element, false, DoubleClick::Zooms)
 }
 
+/// `window_drag_region` that moves the window and leaves a double click alone.
+pub(crate) fn window_move_region<E: InteractiveElement>(element: E) -> E {
+    drag_region(element, false, DoubleClick::Nothing)
+}
+
 /// `window_drag_region` that zooms only when both clicks of the double click landed on it.
 ///
 /// CDXC:Islands 2026-12-30 WHY:
