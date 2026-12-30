@@ -415,9 +415,15 @@ impl IslandsStage {
             .gap(at_scale(GAP))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(move |stage, event, window, cx| {
+                cx.listener(move |stage, event: &MouseDownEvent, window, cx| {
                     cx.stop_propagation();
-                    stage.grab(DragSource::Tile(id), event, window, cx);
+                    // CDXC:Islands 2026-12-30 DECISION:
+                    // User: a pane whose only content shows as a header, a chat on its own, expands on a double click of it as a tab does.
+                    let what = match alone && event.click_count == 2 {
+                        true => DragSource::Tab(id, 0),
+                        false => DragSource::Tile(id),
+                    };
+                    stage.grab(what, event, window, cx);
                 }),
             )
             .on_mouse_down(
