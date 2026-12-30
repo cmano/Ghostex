@@ -652,9 +652,7 @@ impl Render for IslandsStage {
         } else {
             window_drag_region(behind)
         };
-        behind
-            .size_full()
-            .child(StageElement::new(cx.entity()))
+        behind.size_full().child(StageElement::new(cx.entity()))
     }
 }
 
