@@ -378,14 +378,11 @@ impl IslandsStage {
                 }
                 self.act(Action::SelectTab(tile, tab), cx);
             }
-            DragSource::Tile(tile) if event.click_count == 2 => {
-                if !self.click_closed {
-                    if self.scene.fit_all() {
-                        self.act(Action::FocusTile(tile), cx);
-                        self.act(Action::ToggleExpand, cx);
-                    } else {
-                        self.act(Action::ToggleFill, cx);
-                    }
+            DragSource::Tile(_) if event.click_count == 2 => {
+                // CDXC:Islands 2026-12-30 DECISION:
+                // User: with all panes fitted, a double click on the empty part of a tab row is for the window and leaves the panes alone.
+                if !self.click_closed && !self.scene.fit_all() {
+                    self.act(Action::ToggleFill, cx);
                 }
                 return;
             }
