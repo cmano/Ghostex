@@ -645,9 +645,11 @@ impl Render for IslandsStage {
             self.wake(window, cx);
         }
         // Between and around the islands the window moves, as at the top of today's window.
-        crate::app::render::window_drag_region::window_drag_region(div().id("islands-stage"))
-            .size_full()
-            .child(StageElement::new(cx.entity()))
+        crate::app::render::window_drag_region::window_drag_region_needing_both_clicks(
+            div().id("islands-stage"),
+        )
+        .size_full()
+        .child(StageElement::new(cx.entity()))
     }
 }
 

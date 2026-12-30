@@ -87,10 +87,46 @@ pub(crate) fn window_drag_region<E: InteractiveElement>(element: E) -> E {
     drag_region(element, false, DoubleClick::Zooms)
 }
 
+/// `window_drag_region` that zooms only when both clicks of the double click landed on it.
+///
+/// CDXC:Islands 2026-12-30 WHY:
+/// A double click on a tab expands its pane. One whose second click slipped onto the space behind the islands zoomed the whole window. User: double-clicking empty space must still resize the window.
+pub(crate) fn window_drag_region_needing_both_clicks<E: InteractiveElement>(element: E) -> E {
+    drag_region(element, false, DoubleClick::ZoomsIfBothHere)
+}
+
+/// When and where the last single press reached a region that needs both clicks. A control that stops its press leaves this alone.
+#[cfg(not(ghostex_web))]
+static FIRST_PRESS_HERE: Mutex<Option<(std::time::Instant, gpui::Point<gpui::Pixels>)>> =
+    Mutex::new(None);
+
+/// Whether the second press of a double click follows a first one that reached the same region.
+#[cfg(not(ghostex_web))]
+fn both_clicks_here(click_count: usize, position: gpui::Point<gpui::Pixels>) -> bool {
+    let Ok(mut first) = FIRST_PRESS_HERE.lock() else {
+        return false;
+    };
+    if click_count == 1 {
+        *first = Some((std::time::Instant::now(), position));
+        return false;
+    }
+    first.take().is_some_and(|(at, from)| {
+        at.elapsed() < std::time::Duration::from_secs(1) && (position - from).magnitude() <= 8.0
+    })
+}
+
+// A page has no window to zoom.
+#[cfg(ghostex_web)]
+fn both_clicks_here(_click_count: usize, _position: gpui::Point<gpui::Pixels>) -> bool {
+    false
+}
+
 /// What a double click on a drag region does.
 #[derive(Clone)]
 enum DoubleClick {
     Zooms,
+    /// `Zooms`, when the first click landed here too.
+    ZoomsIfBothHere,
     Nothing,
     /// The window's own way to change its size (the Live page window's).
     Runs(DoubleClickAction),
@@ -172,10 +208,14 @@ fn drag_region<E: InteractiveElement>(
                 serde_json::json!({ "appOwned": app_owned }),
             );
             set_window_drag_press(app_owned.then_some(event.position));
+            // Asked on every press, so a single one is remembered.
+            let both_here = matches!(double_click, DoubleClick::ZoomsIfBothHere)
+                && both_clicks_here(event.click_count, event.position);
             WINDOW_DRAG_DOUBLE_PRESS.store(
                 event.click_count == 2
                     && match &double_click {
                         DoubleClick::Zooms => true,
+                        DoubleClick::ZoomsIfBothHere => both_here,
                         DoubleClick::Nothing => false,
                         DoubleClick::Runs(_) => stayed,
                     },
