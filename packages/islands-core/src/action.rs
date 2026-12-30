@@ -28,6 +28,8 @@ pub enum Action {
     CloseTile(TileId),
     /// The focused column takes the whole view, or goes back to its own width.
     ToggleFill,
+    /// The focused island takes most of the room with the others still in view, or all go even.
+    ToggleExpand,
     FocusTile(TileId),
     /// Zooms out to every lane, or back into the one in view.
     ToggleOverview,

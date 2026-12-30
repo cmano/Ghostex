@@ -363,6 +363,13 @@ impl IslandsStage {
                 // A tab on its own stands where a title would, and does what that does.
                 let tiles = &self.scene.lanes;
                 let alone = tiles.tile(tile).is_some_and(|tile| tile.tabs.len() == 1);
+                if event.click_count == 2 && self.scene.fit_all() {
+                    if !self.click_closed {
+                        self.act(Action::SelectTab(tile, tab), cx);
+                        self.act(Action::ToggleExpand, cx);
+                    }
+                    return;
+                }
                 if alone && event.click_count == 2 {
                     if !self.click_closed {
                         self.act(Action::ToggleFill, cx);
@@ -371,9 +378,14 @@ impl IslandsStage {
                 }
                 self.act(Action::SelectTab(tile, tab), cx);
             }
-            DragSource::Tile(_) if event.click_count == 2 => {
+            DragSource::Tile(tile) if event.click_count == 2 => {
                 if !self.click_closed {
-                    self.act(Action::ToggleFill, cx);
+                    if self.scene.fit_all() {
+                        self.act(Action::FocusTile(tile), cx);
+                        self.act(Action::ToggleExpand, cx);
+                    } else {
+                        self.act(Action::ToggleFill, cx);
+                    }
                 }
                 return;
             }

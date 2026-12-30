@@ -1049,6 +1049,8 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     (crate::flow::WAY_BACK_SHOWN_KEY, J::Bool(false)),
     // Flow's Back and Forward buttons (pages/flow.rs).
     (crate::pages::FLOW_BACK_FORWARD, J::Bool(false)),
+    // Flow keeps every pane in view (pages/flow.rs).
+    (crate::pages::FLOW_FIT_PANES, J::Bool(false)),
     // The X in the window's corner asks first (pages/flow.rs).
     (crate::pages::FLOW_ASK_BEFORE_WINDOW_CLOSE, J::Bool(true)),
     ("gxAirEnabled", J::Bool(false)),

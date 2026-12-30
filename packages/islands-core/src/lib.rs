@@ -5,6 +5,7 @@
 //! One frame in the app: `scene.tick(now)`, then draw `scene.frame()`.
 
 pub mod action;
+mod expand;
 pub mod geom;
 pub mod layout;
 pub mod metrics;

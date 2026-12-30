@@ -105,6 +105,7 @@ pub fn lane_layout(
     view: Size,
     drop: Option<Drop>,
     skip: Option<TileId>,
+    fit_all: bool,
 ) -> LaneLayout {
     struct Col<'a> {
         index: usize,
@@ -120,6 +121,8 @@ pub fn lane_layout(
             let tiles: Vec<&Tile> = c.tiles.iter().filter(|t| Some(t.id) != skip).collect();
             let weights = tiles.iter().map(|t| weight(t.content().kind));
             let weight = match c.held {
+                // With everything fitted, columns nobody sized are all the same width.
+                _ if fit_all => 1.0,
                 Some((held, _)) => held,
                 None => weights.fold(1.0, f32::max),
             };
@@ -159,8 +162,8 @@ pub fn lane_layout(
         .sum();
     let autos = cols.iter().filter(|c| c.width == Width::Auto).count();
     let auto_min = if v < 980.0 { v } else { 400.0 };
-    out.fits =
-        n == 1 || (!fills && n <= k.max(1) && customs + autos as f32 * auto_min + gaps <= v + 0.5);
+    let roomy = n <= k.max(1) && customs + autos as f32 * auto_min + gaps <= v + 0.5;
+    out.fits = n == 1 || (!fills && (fit_all || roomy));
 
     let widths: Vec<f32> = if out.fits {
         let room = v - gaps - slot_room;

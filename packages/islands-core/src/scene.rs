@@ -226,6 +226,8 @@ pub struct Scene {
     pub lanes: Lanes,
     /// Things go to their places at once instead of gliding there.
     pub reduce_motion: bool,
+    /// Every column stays in view, however narrow, and a lane never scrolls (`set_fit_all`).
+    pub(crate) fit_all: bool,
     /// How high an island's bar is: `HEADER_H` at the zoom the bars are drawn at.
     pub header: f32,
     /// The stage, and the part of it the strip rests in: islands on the way out show between the
@@ -287,6 +289,7 @@ impl Scene {
         Self {
             lanes,
             reduce_motion: false,
+            fit_all: false,
             header: HEADER_H,
             stage: Size::default(),
             view: Rect::default(),
@@ -368,6 +371,19 @@ impl Scene {
         self.started = true;
     }
 
+    pub fn fit_all(&self) -> bool {
+        self.fit_all
+    }
+
+    pub fn set_fit_all(&mut self, on: bool) {
+        if self.fit_all != on {
+            self.fit_all = on;
+            if self.started {
+                self.relayout(true);
+            }
+        }
+    }
+
     pub fn view(&self) -> Rect {
         self.view
     }
@@ -441,7 +457,7 @@ impl Scene {
                 Some((id, drop)) if id == lane.id => Some(drop),
                 _ => None,
             });
-            let layout = lane_layout(lane, self.view.size(), drop, skip);
+            let layout = lane_layout(lane, self.view.size(), drop, skip, self.fit_all);
             let old = self.strips.get(&lane.id);
             let cam = match (old, how) {
                 (Some(old), Motion::Window(_) | Motion::Reflow) => {

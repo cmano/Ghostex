@@ -354,6 +354,7 @@ impl IslandsStage {
         // frame takes about a quarter of a second: a slide is four pictures, a jump is one.
         self.scene.reduce_motion =
             cx.reduce_motion() || panel_motion_duration().is_zero() || draws_in_software(window);
+        self.scene.set_fit_all(super::fit_panes::fit_panes_on());
         self.scene.set_area(stage, view);
         if self.scene.gliding() {
             self.driver.moving = true;

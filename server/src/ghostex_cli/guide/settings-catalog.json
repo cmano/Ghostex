@@ -11656,6 +11656,18 @@
       "agentWritable": true
     },
     {
+      "key": "flowFitPanes",
+      "title": "Fit all panes in the window",
+      "subtitle": "Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even.",
+      "tab": "flow",
+      "tabTitle": "Flow",
+      "section": "flow",
+      "sectionTitle": "Flow",
+      "type": "boolean",
+      "default": false,
+      "agentWritable": true
+    },
+    {
       "key": "flowAskBeforeWindowClose",
       "title": "Ask before closing the window",
       "subtitle": "With a pane in view, the X in the window's corner asks if you mean the window or only the pane. Alt+F4 and the taskbar close the window at once.",

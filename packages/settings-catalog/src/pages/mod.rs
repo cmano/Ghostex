@@ -42,6 +42,8 @@ pub use remote::{devices_page_title, DEVICES_PAGES};
 pub const FLOW_PAGE: &str = "flow";
 /// Whether Flow shows the Back and Forward buttons.
 pub const FLOW_BACK_FORWARD: &str = "flowBackForwardButtons";
+/// Flow: panes never scroll out of view, and a double click expands one.
+pub const FLOW_FIT_PANES: &str = "flowFitPanes";
 /// Whether the window's own X asks first in Flow while panes are open.
 pub const FLOW_ASK_BEFORE_WINDOW_CLOSE: &str = "flowAskBeforeWindowClose";
 

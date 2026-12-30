@@ -63,6 +63,18 @@ impl Scene {
                 self.relayout(true);
                 true
             }
+            ToggleExpand => {
+                if !self
+                    .lanes
+                    .current_mut()
+                    .is_some_and(crate::model::Lane::toggle_expand)
+                {
+                    return false;
+                }
+                self.leave_overview();
+                self.relayout(true);
+                true
+            }
             FocusTile(id) => {
                 self.leave_overview();
                 self.focus_tile(id)

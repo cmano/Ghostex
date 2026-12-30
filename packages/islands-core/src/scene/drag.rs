@@ -179,7 +179,7 @@ impl Scene {
             let next = lane.columns[col + 1..]
                 .iter()
                 .find_map(|c| c.tiles.first())?;
-            let rests = lane_layout(lane, self.view.size(), None, lifted);
+            let rests = lane_layout(lane, self.view.size(), None, lifted, self.fit_all);
             Some(rests.rect(next.id)?.x - strip.layout.rect(next.id)?.x)
         };
         gap().unwrap_or(0.0)
@@ -210,7 +210,7 @@ impl Scene {
         let lane = self.lanes.current()?;
         let lifted = open.and_then(|id| self.lanes.place(id)).map(|p| p.tile);
         let lifted = lifted.filter(|id| self.lanes.tile(*id).is_some_and(|t| t.tabs.len() == 1));
-        let rests = lane_layout(lane, self.view.size(), None, lifted);
+        let rests = lane_layout(lane, self.view.size(), None, lifted, self.fit_all);
         let map = self.lane_map(lane.id);
         let mut p = map.local(pos);
         let mut shift = 0.0;
@@ -434,7 +434,7 @@ impl Scene {
         let skip = self.drag.as_ref().and_then(|d| d.lifted_tile());
         // Hit testing uses the row without the opening, so the opening never moves things from
         // under the pointer and back.
-        let base = lane_layout(l, self.view.size(), None, skip);
+        let base = lane_layout(l, self.view.size(), None, skip, self.fit_all);
         let p = self.lane_map(l.id).local(pos);
         let own_tab = match self.drag.as_ref().and_then(|d| d.source) {
             Some(DragSource::Tab(id, _)) => Some(id),
