@@ -87,14 +87,6 @@ pub(crate) fn window_drag_region<E: InteractiveElement>(element: E) -> E {
     drag_region(element, false, DoubleClick::Zooms)
 }
 
-/// `window_drag_region` that moves the window but never zooms it on a double click.
-///
-/// CDXC:Islands 2026-12-30 WHY:
-/// With Fit all panes on, a double click expands a pane. One that landed on the space behind the islands zoomed the whole window instead.
-pub(crate) fn window_move_region<E: InteractiveElement>(element: E) -> E {
-    drag_region(element, false, DoubleClick::Nothing)
-}
-
 /// What a double click on a drag region does.
 #[derive(Clone)]
 enum DoubleClick {

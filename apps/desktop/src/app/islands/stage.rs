@@ -645,14 +645,9 @@ impl Render for IslandsStage {
             self.wake(window, cx);
         }
         // Between and around the islands the window moves, as at the top of today's window.
-        use crate::app::render::window_drag_region::{window_drag_region, window_move_region};
-        let behind = div().id("islands-stage");
-        let behind = if self.scene.fit_all() {
-            window_move_region(behind)
-        } else {
-            window_drag_region(behind)
-        };
-        behind.size_full().child(StageElement::new(cx.entity()))
+        crate::app::render::window_drag_region::window_drag_region(div().id("islands-stage"))
+            .size_full()
+            .child(StageElement::new(cx.entity()))
     }
 }
 
