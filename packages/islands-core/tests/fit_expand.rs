@@ -118,13 +118,13 @@ fn a_stacked_island_grows_in_both_directions() {
     focus(&mut s, 0, 1);
     s.act(Action::ToggleExpand);
     let h = heights(&s, 0);
-    assert!(h[1] > h[0] * 3.0 && (h[0] - h[2]).abs() < 0.5, "{h:?}");
+    assert!(h[1] > h[0] * 2.9 && (h[0] - h[2]).abs() < 0.5, "{h:?}");
     assert!(widths(&s)[0] > widths(&s)[1]);
     // Another in the same column: it is not expanded yet, so this moves the room, not evens.
     focus(&mut s, 0, 2);
     s.act(Action::ToggleExpand);
     let h = heights(&s, 0);
-    assert!(h[2] > h[0] * 3.0, "{h:?}");
+    assert!(h[2] > h[0] * 2.9, "{h:?}");
     s.act(Action::ToggleExpand);
     assert!(even(&heights(&s, 0)) && even(&widths(&s)));
 }
@@ -155,4 +155,26 @@ fn filling_the_view_still_works() {
     // A double click from there expands, and the others come back into view.
     s.act(Action::ToggleExpand);
     assert!(widths(&s)[1] > 0.6 * LAPTOP.0);
+}
+
+#[test]
+fn expanding_leaves_the_others_wide_enough_to_use() {
+    for n in 2..=8 {
+        let mut s = scene(&vec![1; n]);
+        focus(&mut s, 0, 0);
+        s.act(Action::ToggleExpand);
+        let w = widths(&s);
+        let least = 180.0_f32.min(w.iter().sum::<f32>() / n as f32);
+        assert!(w.iter().all(|w| *w >= least - 0.5), "{n}: {w:?}");
+        assert!(w[0] >= w[1] - 0.5, "{n}: {w:?}");
+    }
+}
+
+#[test]
+fn a_tall_stack_keeps_every_island_usable() {
+    let mut s = scene(&[4]);
+    focus(&mut s, 0, 0);
+    s.act(Action::ToggleExpand);
+    let h = heights(&s, 0);
+    assert!(h.iter().all(|h| *h >= 175.5) && h[0] > h[1], "{h:?}");
 }

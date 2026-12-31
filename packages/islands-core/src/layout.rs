@@ -99,6 +99,40 @@ pub(crate) fn weight(kind: ContentKind) -> f32 {
     }
 }
 
+/// CDXC:Islands 2026-12-30 WHY:
+/// With everything fitted, expanding one island among many left the others too narrow to draw a tab,
+/// and a pane with no tab could not be double-clicked to expand it.
+const FIT_LEAST_WIDTH: f32 = 180.0;
+/// Room for a chat's message box.
+const FIT_LEAST_HEIGHT: f32 = 176.0;
+
+/// Raises every size below `least` to it and takes that room from the others, keeping the total.
+/// When there is not enough for everyone, all are even.
+fn floored(sizes: &[f32], least: f32) -> Vec<f32> {
+    let total: f32 = sizes.iter().sum();
+    let least = least.min(total / sizes.len().max(1) as f32);
+    let mut held = vec![false; sizes.len()];
+    loop {
+        let taken = held.iter().filter(|h| **h).count() as f32 * least;
+        let free: f32 = sizes.iter().zip(&held).filter(|(_, h)| !**h).map(|(s, _)| s).sum();
+        let scale = (total - taken) / free.max(0.001);
+        let mut again = false;
+        for (size, held) in sizes.iter().zip(held.iter_mut()) {
+            if !*held && size * scale < least - 0.01 {
+                *held = true;
+                again = true;
+            }
+        }
+        if !again {
+            return sizes
+                .iter()
+                .zip(&held)
+                .map(|(s, h)| if *h { least } else { s * scale })
+                .collect();
+        }
+    }
+}
+
 /// `skip` is an island being dragged: the others close ranks as if it were gone.
 pub fn lane_layout(
     lane: &Lane,
@@ -181,7 +215,12 @@ pub fn lane_layout(
                 .unwrap_or(auto_share * c.weight / auto_total.max(0.001))
         };
         let sum: f32 = cols.iter().map(share).sum();
-        cols.iter().map(|c| room * share(c) / sum).collect()
+        let widths: Vec<f32> = cols.iter().map(|c| room * share(c) / sum).collect();
+        if fit_all {
+            floored(&widths, FIT_LEAST_WIDTH)
+        } else {
+            widths
+        }
     } else {
         let edge = PEEK + GAP;
         // Widths are whole steps of half a unit. Between the two slices there is then always
@@ -228,15 +267,20 @@ pub fn lane_layout(
         let holes = c.tiles.len() + stack_at.is_some() as usize;
         let room = view.h - GAP * (holes as f32 - 1.0);
         let slot_h = room * (0.6 * shares / count) / shares;
+        let heights: Vec<f32> = c.tiles.iter().map(|t| room * t.share / shares).collect();
+        let heights = if fit_all && stack_at.is_none() {
+            floored(&heights, FIT_LEAST_HEIGHT)
+        } else {
+            heights
+        };
         let mut y = 0.0;
         let original = &lane.columns[c.index].tiles;
-        for t in &c.tiles {
+        for (t, &h) in c.tiles.iter().zip(&heights) {
             let at = original.iter().position(|o| o.id == t.id).unwrap_or(0);
             if stack_at == Some(at) {
                 out.slot = Some(Rect::new(x, y, w, slot_h));
                 y += slot_h + GAP;
             }
-            let h = room * t.share / shares;
             out.tiles.push((t.id, Rect::new(x, y, w, h)));
             y += h + GAP;
         }

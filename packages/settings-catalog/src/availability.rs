@@ -61,6 +61,12 @@ const ROWS: &[RowAvailability] = &[
         only_on: &[Platform::MacOs],
         hidden_while: None,
     },
+    // The strip stands where macOS zooms the window on a double click; the other platforms have no such strip.
+    RowAvailability {
+        key: crate::pages::FLOW_TITLE_BAR,
+        only_on: &[Platform::MacOs],
+        hidden_while: None,
+    },
     // The macOS lights are at the other end of the window from a pane's X, so nothing asks there.
     RowAvailability {
         key: crate::pages::FLOW_ASK_BEFORE_WINDOW_CLOSE,

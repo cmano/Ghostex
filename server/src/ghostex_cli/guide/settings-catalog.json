@@ -11677,7 +11677,8 @@
       "sectionTitle": "Flow",
       "type": "boolean",
       "default": false,
-      "agentWritable": true
+      "agentWritable": true,
+      "availability": "Only on macOS."
     },
     {
       "key": "flowAskBeforeWindowClose",
