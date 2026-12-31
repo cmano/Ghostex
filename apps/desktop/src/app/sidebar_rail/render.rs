@@ -70,6 +70,20 @@ pub(super) fn rail_button_artwork(face: &RailButtonFace, color: Hsla) -> AnyElem
     }
 }
 
+/// The icons Settings > Custom > Short side rail takes off the rail.
+const SHORT_RAIL_HIDES: [&str; 4] = ["flow", "mediaGen", "docs", "heyGhostex"];
+
+/// CDXC:Sidebar 2026-12-30 DECISION:
+/// User: "on the side menu lets remove: flow, mediagen, docs, hey ghost, pin more (just show what we want). keep the ..."
+/// A switch on Settings > Custom, on unless turned off: the rail shows what is kept in it, then ⋯, with no arrow.
+fn short_rail_on() -> bool {
+    crate::shared_settings::shared_sidebar_settings_snapshot()
+        .object()
+        .get(ghostex_settings_catalog::SHORT_RAIL)
+        .and_then(serde_json::Value::as_bool)
+        != Some(false)
+}
+
 /// Whether a lit `key` has something open to get back to, so it stays in sight when it is tucked
 /// away. Hey Ghostex listens all the time, and its pill shows that already; the overview is left with
 /// a click on a pane.
@@ -272,7 +286,12 @@ impl GhostexGpuiApp {
         cx: &mut Context<Self>,
     ) -> Vec<RailEntry> {
         let mut entries = Vec::new();
+        let short = short_rail_on();
         for (index, key) in keys.iter().enumerate() {
+            // Skipped here, so the others keep their places for a drop.
+            if short && SHORT_RAIL_HIDES.contains(&key.as_str()) {
+                continue;
+            }
             let in_view = kept.contains(key);
             let target = RailDropTarget {
                 section,
@@ -443,8 +462,12 @@ impl GhostexGpuiApp {
         if let Some(button) = self.render_page_answers_rail_button(appearance, cx) {
             foot.push(rail_drop_slot(button, None, cx));
         }
-        let switch = self.render_sidebar_rail_usage_toggle(appearance, cx);
-        foot.push(rail_drop_slot(switch, None, cx));
+        // CDXC:Sidebar 2026-12-30 DECISION:
+        // User: "remove the bar chart icon on bottom left above settings". It goes with the short rail.
+        if !short_rail_on() {
+            let switch = self.render_sidebar_rail_usage_toggle(appearance, cx);
+            foot.push(rail_drop_slot(switch, None, cx));
+        }
         foot.push(self.render_sidebar_rail_button(
             RAIL_FOOT_ITEM.to_string(),
             rail_item_face(RAIL_FOOT_ITEM),
@@ -613,6 +636,7 @@ impl GhostexGpuiApp {
             .iter()
             .filter(|item| {
                 !layout.contains(item.key)
+                    && !(short_rail_on() && SHORT_RAIL_HIDES.contains(&item.key))
                     && !is_rail_foot_item(item.key)
                     && has_page(item.key)
                     && {
@@ -638,9 +662,16 @@ impl GhostexGpuiApp {
                 )
             })
             .collect();
-        let has_fold = [&top, &bottom]
-            .iter()
-            .any(|group| !group.tucked.is_empty() || !group.showing.is_empty());
+        // Short, nothing is behind an arrow. A tucked icon whose page is open still shows below.
+        let short = short_rail_on();
+        if short {
+            top.tucked.clear();
+            bottom.tucked.clear();
+        }
+        let has_fold = !short
+            && [&top, &bottom]
+                .iter()
+                .any(|group| !group.tucked.is_empty() || !group.showing.is_empty());
         // Tucked away icons whose page is on screen, and the temporary one, under the dashed line.
         // Until the fold has slid shut they keep their own place in it: a pick that moved the
         // others would put one of them, and its tooltip, under the pointer.

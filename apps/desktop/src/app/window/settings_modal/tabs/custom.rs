@@ -9,14 +9,17 @@ use super::super::page::{PageBlock, settings_page};
 use super::super::rail::{rail_pages, render_no_matches};
 use super::super::search::should_show_setting;
 use super::super::store::SettingsStore;
-use ghostex_settings_catalog::{CUSTOM_PAGE, FLOW_FIT_PANES, FLOW_LONE_TAB, FLOW_TITLE_BAR};
+use ghostex_settings_catalog::{
+    CUSTOM_PAGE, FLOW_FIT_PANES, FLOW_LONE_TAB, FLOW_TITLE_BAR, SHORT_RAIL,
+};
 use gpui::{AnyView, App, AppContext as _, Context, Entity, IntoElement, Render, Window};
 use serde_json::json;
 
 const TAB: SettingsTabId = SettingsTabId::Custom;
 
 /// The keys of this page's rows. A switch added to the catalog page needs its key here too.
-const KEYS: [&str; 5] = [
+const KEYS: [&str; 6] = [
+    SHORT_RAIL,
     FLOW_FIT_PANES,
     FLOW_TITLE_BAR,
     FLOW_LONE_TAB,

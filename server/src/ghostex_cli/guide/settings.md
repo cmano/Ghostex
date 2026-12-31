@@ -447,6 +447,7 @@ How to use this file:
 - **Tab on a lone chat** `flowLoneTab` (boolean, default true): A chat alone in its pane shows a tab, like a terminal, instead of a header.
 ### Hide
 
+- **Short side rail** `shortRail` (boolean, default true): Only the icons kept in the rail, and ⋯. No arrow, Flow, Media Gen, Docs, Hey Ghostex or account usage button.
 - **Hide Ghostex AI** `chiefHidden` (boolean, default true): Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.
 - **Hide the Coordinator button** `coordinatorPillHidden` (boolean, default true): Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.
 ## About (tab `about`)

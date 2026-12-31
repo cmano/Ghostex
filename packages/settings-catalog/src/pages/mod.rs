@@ -51,6 +51,8 @@ pub const FLOW_FIT_PANES: &str = "flowFitPanes";
 /// Flow on macOS: a title bar above the panes, so no tab sits where macOS resizes the window.
 /// A chat alone in its pane shows a tab instead of a header.
 pub const FLOW_LONE_TAB: &str = "flowLoneTab";
+/// The left rail shows only what is kept in it, and ⋯.
+pub const SHORT_RAIL: &str = "shortRail";
 pub const FLOW_TITLE_BAR: &str = "flowTitleBar";
 /// Whether the window's own X asks first in Flow while panes are open.
 pub const FLOW_ASK_BEFORE_WINDOW_CLOSE: &str = "flowAskBeforeWindowClose";

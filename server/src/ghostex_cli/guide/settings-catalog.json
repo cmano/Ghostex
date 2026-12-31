@@ -10865,6 +10865,18 @@
       "agentWritable": true
     },
     {
+      "key": "shortRail",
+      "title": "Short side rail",
+      "subtitle": "Only the icons kept in the rail, and ⋯. No arrow, Flow, Media Gen, Docs, Hey Ghostex or account usage button.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customHidden",
+      "sectionTitle": "Hide",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true
+    },
+    {
       "key": "chiefHidden",
       "title": "Hide Ghostex AI",
       "subtitle": "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.",

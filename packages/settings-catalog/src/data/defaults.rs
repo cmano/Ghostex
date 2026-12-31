@@ -1056,6 +1056,7 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     (crate::pages::FLOW_LONE_TAB, J::Bool(true)),
     // Flow has a title bar above its panes (pages/flow.rs).
     (crate::pages::FLOW_TITLE_BAR, J::Bool(true)),
+    (crate::pages::SHORT_RAIL, J::Bool(true)),
     // The X in the window's corner asks first (pages/flow.rs).
     (crate::pages::FLOW_ASK_BEFORE_WINDOW_CLOSE, J::Bool(true)),
     ("gxAirEnabled", J::Bool(false)),

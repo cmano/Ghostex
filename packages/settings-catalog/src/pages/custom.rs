@@ -20,6 +20,7 @@ pub(crate) fn page() -> Page {
                 "customHidden",
                 "Hide",
                 vec![
+                    row(super::SHORT_RAIL, "Short side rail", "Only the icons kept in the rail, and ⋯. No arrow, Flow, Media Gen, Docs, Hey Ghostex or account usage button."),
                     row("chiefHidden", "Hide Ghostex AI", "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back."),
                     row("coordinatorPillHidden", "Hide the Coordinator button", "Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus."),
                 ],

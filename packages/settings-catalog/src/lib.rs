@@ -81,7 +81,7 @@ pub use json::{Json, ToJson, J};
 pub use layout::{general_group, general_navigation, GeneralGroup, NavItem, GENERAL_GROUPS};
 pub use pages::{
     devices_page_title, CUSTOM_PAGE, DEVICES_PAGES, FLOW_ASK_BEFORE_WINDOW_CLOSE, FLOW_BACK_FORWARD, FLOW_FIT_PANES, FLOW_LONE_TAB, FLOW_PAGE,
-    FLOW_TITLE_BAR,
+    FLOW_TITLE_BAR, SHORT_RAIL,
 };
 pub use pages_list::{is_settings_page, settings_page, OLD_SETTINGS_PAGES, SETTINGS_PAGES};
 pub use rows::{Page, RuntimeOptions, Section, SettingOption, SettingRow};
