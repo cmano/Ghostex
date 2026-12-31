@@ -59,6 +59,7 @@ pub(crate) fn home_folder() -> Section {
         "homeFolder",
         "Home folder",
         vec![
+            row("chiefHidden", "Hide Ghostex AI", "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back."),
             row(
                 "chiefShowOnAllSpaces",
                 "Show Ghostex AI on all Spaces",

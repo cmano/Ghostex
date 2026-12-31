@@ -518,6 +518,10 @@ pub(crate) fn assemble(input: AssembleInput<'_>) -> (SidebarView, Vec<GroupView>
         if gbots_mode || is_bot_group(&plan.group_id) != bots_mode {
             continue;
         }
+        // Hidden, Ghostex AI's one row is left out; its other chats are already in Chats.
+        if input.settings.chief_hidden && home_groups.contains(plan.group_id.as_str()) {
+            continue;
+        }
         if let Some(selection) = selection.as_ref().filter(|_| !bots_mode) {
             if !shows_group(selection, &plan.group_id) {
                 continue;

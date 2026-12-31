@@ -106,7 +106,9 @@ impl GhostexGpuiApp {
         unified: bool,
         cx: &mut gpui::Context<Self>,
     ) -> Option<AnyElement> {
-        if !chief_row_shown(snapshot.bots_mode || snapshot.gbots_mode) {
+        if !chief_row_shown(snapshot.bots_mode || snapshot.gbots_mode)
+            || snapshot.hud["settings"]["chiefHidden"].as_bool() == Some(true)
+        {
             return None;
         }
         // A computer with a home draws its Chief as the home's header in the list; the Unified

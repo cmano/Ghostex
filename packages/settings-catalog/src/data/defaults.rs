@@ -281,6 +281,7 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     // CDXC:Chief 2026-11-08 DECISION: User (Q1910): New Chat asks first, with a Don't ask again box that turns this off.
     // CDXC:Chief 2026-12-24 DECISION: User (Q56, Q57): Ghostex AI stands at Home, the first Space, which replaces "should remain top of the space that it's a part of" of 2026-11-08; showing it on top of all Spaces stays a setting, off by default.
     ("chiefShowOnAllSpaces", J::Bool(false)),
+    ("chiefHidden", J::Bool(false)),
     // CDXC:Chief 2026-11-08 DECISION: User (Q1915): agents Ghostex starts in the home folder are kept out of secret folders (server/src/agents/home_secret_folders.rs). Paths start with ~/ or are absolute; a missing one costs nothing.
     (
         "homeSecretFolders",

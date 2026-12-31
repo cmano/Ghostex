@@ -129,6 +129,7 @@ pub const SIDEBAR_ORGANIZATION_KEYS: &[&str] = &[
     "worktreeSessionsInProject",
     "sidebarSpacesEnabled",
     "sidebarActiveProjects",
+    "chiefHidden",
     "chiefShowOnAllSpaces",
     "sidebarHideProjectsWithoutSessions",
     "groupWorkingSessions",

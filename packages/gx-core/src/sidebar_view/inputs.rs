@@ -689,6 +689,8 @@ pub struct SidebarSettings {
     pub hide_projects_without_sessions: bool,
     /// Ghostex AI shows at the top of every Space (`chiefShowOnAllSpaces`); off, only at Home.
     pub chief_show_on_all_spaces: bool,
+    /// Ghostex AI is off the sidebar and Flow (`chiefHidden`).
+    pub chief_hidden: bool,
     /// The Spaces row leads with the Active projects star (`sidebarActiveProjects`, on by
     /// default; `active_projects.rs`).
     pub active_projects: bool,
@@ -753,6 +755,7 @@ impl Default for SidebarSettings {
             unified_project_order: Vec::new(),
             hide_projects_without_sessions: false,
             chief_show_on_all_spaces: false,
+            chief_hidden: false,
             active_projects: true,
             separate_by_machine: false,
             merge_repository_copies: true,
@@ -878,6 +881,7 @@ impl SidebarSettings {
                 "chiefShowOnAllSpaces",
                 defaults.chief_show_on_all_spaces,
             ),
+            chief_hidden: boolean("chiefHidden", defaults.chief_hidden),
             active_projects: boolean(
                 ghostex_settings_catalog::spaces::ACTIVE_PROJECTS_KEY,
                 defaults.active_projects,

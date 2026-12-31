@@ -155,13 +155,15 @@ impl GhostexGpuiApp {
         let settings = &self.gx_store.sidebar_list.last_inputs.settings;
         let ai_everywhere = settings.chief_show_on_all_spaces;
         // First in the sidebar too.
+        let ai_hidden = settings.chief_hidden;
         let home = [
             (GHOSTEX_AI_STRIP, "Ghostex AI", ai_everywhere),
             (NO_PROJECT_STRIP, ghostex_gx_core::CHATS_NAME, false),
         ];
         let home = home.map(|(id, name, everywhere)| {
             let name = ghostex_i18n::tr(name).to_string();
-            (id, name, everywhere || scope.has_home())
+            let hidden = id == GHOSTEX_AI_STRIP && ai_hidden;
+            (id, name, !hidden && (everywhere || scope.has_home()))
         });
         let projects = list.lanes().map(|lane| {
             (

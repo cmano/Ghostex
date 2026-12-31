@@ -13329,6 +13329,18 @@
       "agentWritable": false
     },
     {
+      "key": "chiefHidden",
+      "title": "Hide Ghostex AI",
+      "subtitle": "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.",
+      "tab": "agents",
+      "tabTitle": "Agents",
+      "section": "homeFolder",
+      "sectionTitle": "Home folder",
+      "type": "boolean",
+      "default": false,
+      "agentWritable": true
+    },
+    {
       "key": "chiefShowOnAllSpaces",
       "title": "Show Ghostex AI on all Spaces",
       "subtitle": "Show Ghostex AI at the top of every Space. Off, it is only at Home, the first Space.",
