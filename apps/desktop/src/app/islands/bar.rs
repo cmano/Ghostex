@@ -265,8 +265,8 @@ impl IslandsStage {
         let current = self.is_current(tile);
         let page = self.face(content).and_then(|face| face.page.as_ref());
         let adds_tabs = self.adds_tabs(tile);
-        // Its title stands there instead of a tab.
-        let alone = tile.tabs.len() == 1 && !adds_tabs;
+        // CDXC:Islands 2026-12-30 DECISION:
+        // User: a chat alone in its pane shows a real tab, so it looks and resizes like a terminal's, with blank space beside it that does nothing. It still has no +. Supersedes the title that stood there instead of a tab.
         let back_forward = self.bar_back_forward(tile, cx).and_then(|_| {
             let buttons = |app: &mut GhostexGpuiApp, cx: &mut Context<GhostexGpuiApp>| {
                 app.render_back_forward_buttons(scale, cx)
@@ -275,12 +275,11 @@ impl IslandsStage {
         });
         let start = match back_forward {
             Some(_) => 8.0,
-            None if alone => 14.0,
             None => FROM_EDGE,
         };
         // The space a title or the tabs begin with stays right of the two buttons.
         let before = if back_forward.is_some() {
-            BACK_FORWARD_WIDTH + if alone { ICON_GAP } else { GAP }
+            BACK_FORWARD_WIDTH + GAP
         } else {
             0.0
         };
@@ -375,50 +374,24 @@ impl IslandsStage {
             .flex()
             .items_center()
             .map(|what| {
-                if alone {
-                    let Some(face) = self.face(content) else {
-                        return what;
-                    };
-                    let icon = tab_icon(face, ICON * scale);
-                    what.gap(at_scale(ICON_GAP))
-                        .child(icon)
-                        .child(title(face, TEXT * scale))
-                        .children(face.dot.map(|color| dot(color, scale)))
-                        // CDXC:Islands 2026-12-30 DECISION:
-                        // User: a pane whose only content shows as a header, a chat on its own, expands on a double click of it as a tab does.
-                        // Only its name takes this, so a double click on one of the header's buttons does not.
-                        .on_mouse_down(
-                            MouseButton::Left,
-                            cx.listener(move |stage, event: &MouseDownEvent, window, cx| {
-                                cx.stop_propagation();
-                                let what = match event.click_count == 2 {
-                                    true => DragSource::Tab(id, 0),
-                                    false => DragSource::Tile(id),
-                                };
-                                stage.grab(what, event, window, cx);
-                            }),
-                        )
-                } else {
-                    let page =
-                        page.map_or(0.0, |_| page_controls_least(annotate) + outside_room + GAP);
-                    let room = (room - buttons - GAP - page - add_tab_room - GRIP).max(0.0);
-                    // The address stays readable before the tabs get wider than they need.
-                    let readable_tabs = tile.tabs.len() as f32 * (TAB_READABLE + BETWEEN);
-                    let room = match page > 0.0 {
-                        true => room - (room - readable_tabs).clamp(0.0, ADDRESS_MORE),
-                        false => room,
-                    };
-                    let spare = spare_it(false);
-                    what.gap(at_scale(BETWEEN))
-                        .on_children_prepainted(move |at, _, _| {
-                            // With what is between two tabs.
-                            if let Some(at) = at.into_iter().reduce(|all, at| all.union(&at)) {
-                                spare(at);
-                            }
-                        })
-                        .child(self.tabs(tile, room, window, cx))
-                        .children(add_tab_btn)
-                }
+                let page = page.map_or(0.0, |_| page_controls_least(annotate) + outside_room + GAP);
+                let room = (room - buttons - GAP - page - add_tab_room - GRIP).max(0.0);
+                // The address stays readable before the tabs get wider than they need.
+                let readable_tabs = tile.tabs.len() as f32 * (TAB_READABLE + BETWEEN);
+                let room = match page > 0.0 {
+                    true => room - (room - readable_tabs).clamp(0.0, ADDRESS_MORE),
+                    false => room,
+                };
+                let spare = spare_it(false);
+                what.gap(at_scale(BETWEEN))
+                    .on_children_prepainted(move |at, _, _| {
+                        // With what is between two tabs.
+                        if let Some(at) = at.into_iter().reduce(|all, at| all.union(&at)) {
+                            spare(at);
+                        }
+                    })
+                    .child(self.tabs(tile, room, window, cx))
+                    .children(add_tab_btn)
             });
         bar.id("bar")
             .group(BAR_GROUP)
@@ -442,11 +415,9 @@ impl IslandsStage {
                 }),
             )
             .children(back_forward.map(|buttons| {
-                let space = if alone { ICON_GAP } else { GAP } - GAP;
                 let spare = spare_it(false);
                 div()
                     .flex_none()
-                    .mr(at_scale(space))
                     .child(buttons)
                     .on_prepaint(move |at, _, _| spare(at))
             }))
