@@ -556,6 +556,7 @@ How to use this file:
 ### Playbook
 
 - **Continue worker threads after Ghostex closes** `coordinatorContinueWorkersAfterRestart` (boolean, default false): Worker threads that were working when Ghostex or the computer closed continue by themselves when it starts again, compacting long ones first. Off, their coordinator asks you first with Continue and Not now.
+- **Hide the Coordinator button** `coordinatorPillHidden` (boolean, default false): Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.
 - **Close finished workers** `closeFinishedWorkers` (boolean, default true): A worker's chat closes by itself two hours after it finishes. Its coordinator first gets anything still open and asks you what it can't settle. Pinned chats and chats with unmerged work stay open, and a closed chat opens again with its history.
 - **Customize coordinator** `orchestratorPlaybook` (Settings UI row without a settings key; use `ghostex settings open`): Switch between Ghostex Coordinator v2 and a Custom Coordinator, edit playbook sections, extra and worker rules, reply-length and reminder guards, per project or for all projects, or edit as markdown files.
 - **How coordinators work** `coordinatorFlowPage` (Settings UI row without a settings key; use `ghostex settings open`): A short page on what a coordinator does for you, in your browser.

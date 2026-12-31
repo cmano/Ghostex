@@ -65,6 +65,7 @@ fn playbook() -> Section {
         "Playbook",
         vec![
             row("coordinatorContinueWorkersAfterRestart", "Continue worker threads after Ghostex closes", "Worker threads that were working when Ghostex or the computer closed continue by themselves when it starts again, compacting long ones first. Off, their coordinator asks you first with Continue and Not now."),
+            row("coordinatorPillHidden", "Hide the Coordinator button", "Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus."),
             row("closeFinishedWorkers", "Close finished workers", "A worker's chat closes by itself two hours after it finishes. Its coordinator first gets anything still open and asks you what it can't settle. Pinned chats and chats with unmerged work stay open, and a closed chat opens again with its history."),
             row("orchestratorPlaybook", "Customize coordinator", "Switch between Ghostex Coordinator v2 and a Custom Coordinator, edit playbook sections, extra and worker rules, reply-length and reminder guards, per project or for all projects, or edit as markdown files."),
             row("coordinatorFlowPage", "How coordinators work", "A short page on what a coordinator does for you, in your browser."),

@@ -210,6 +210,17 @@ impl NativeChatView {
             .is_some_and(|tray| tray["busy"] != true && tray["status"].is_null())
     }
 
+    /// Whether the draft's Coordinator pill is drawn (`coordinatorPillHidden`). It stays while
+    /// Coordinator is already on, as New coordinator leaves it, so it can be turned off.
+    pub(super) fn draft_coordinator_pill_shown(&self) -> bool {
+        self.draft_coordinator_mode
+            || crate::shared_settings::shared_sidebar_settings_snapshot()
+                .object()
+                .get("coordinatorPillHidden")
+                .and_then(Value::as_bool)
+                != Some(true)
+    }
+
     /// Toggles Coordinator mode on this draft, showing the coordinator first-message card and a
     /// toast prompting the user to pick model/effort and click Send.
     pub(super) fn toggle_draft_coordinator(&mut self, cx: &mut Context<Self>) {

@@ -822,6 +822,9 @@ impl NativeChatView {
             )
             .into_any_element(),
         ];
+        if !self.draft_coordinator_pill_shown() {
+            pills.pop();
+        }
         if self.config.in_flow {
             // The project choice, the first of the two.
             pills.remove(0);
@@ -834,7 +837,8 @@ impl NativeChatView {
     /// rows and another pill, timer or view chip calls for it.
     pub(super) fn pills_strip_shown(&self) -> bool {
         if self.saved_draft_offered()
-            || self.draft_toggle_pills_shown()
+            || (self.draft_toggle_pills_shown()
+                && (!self.config.in_flow || self.draft_coordinator_pill_shown()))
             || !self.minimized_pages.is_empty()
             || self.control_panel_target().is_some()
             || self.boost_pill_shown()

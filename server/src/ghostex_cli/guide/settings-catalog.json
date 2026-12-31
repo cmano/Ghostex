@@ -12093,6 +12093,18 @@
       "agentWritable": true
     },
     {
+      "key": "coordinatorPillHidden",
+      "title": "Hide the Coordinator button",
+      "subtitle": "Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.",
+      "tab": "coordinators",
+      "tabTitle": "Coordinators",
+      "section": "playbook",
+      "sectionTitle": "Playbook",
+      "type": "boolean",
+      "default": false,
+      "agentWritable": true
+    },
+    {
       "key": "closeFinishedWorkers",
       "title": "Close finished workers",
       "subtitle": "A worker's chat closes by itself two hours after it finishes. Its coordinator first gets anything still open and asks you what it can't settle. Pinned chats and chats with unmerged work stay open, and a closed chat opens again with its history.",

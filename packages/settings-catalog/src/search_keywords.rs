@@ -813,6 +813,7 @@ pub fn search_keywords(key: &str) -> &'static [&'static str] {
             "close button",
             "x button",
         ],
+        "coordinatorPillHidden" => &["coordinator", "button", "pill", "hide", "new chat"],
         "chiefHidden" => &["ghostex ai", "hide", "sidebar", "assistant"],
         crate::pages::FLOW_TITLE_BAR => &["title bar", "double click", "window", "drag"],
         crate::pages::FLOW_FIT_PANES => &[

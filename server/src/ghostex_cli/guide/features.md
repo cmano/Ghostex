@@ -215,7 +215,7 @@ Configures built-in, custom, and ACP agents, Native vs. Terminal-based mode, CLI
 
 A long-lived lead agent in a project that handles quick questions itself and delegates tasks to parallel worker sessions ("threads"), surfacing work items, approvals, questions, and Live pages in one Inbox and Work panel.
 
-- **Open / enable**: Start via `Cmd+N` + **Coordinator** pill, the arrow menu at the end of **New session** > Coordinator, or project header menu > Coordinator; promote an existing session with `More > Make Coordinator` or `ghostex coordinator promote`.
+- **Open / enable**: Start via `Cmd+N` + **Coordinator** pill, the arrow menu at the end of **New session** > Coordinator, or project header menu > Coordinator; promote an existing session with `More > Make Coordinator` or `ghostex coordinator promote`. **Settings > Coordinators > Playbook > Hide the Coordinator button** (`coordinatorPillHidden`) takes the pill off new chats.
   - **Coordinator v2**: Every new coordinator starts on it. A v1 coordinator you already have keeps working and can move via the **Coordinator v2 is out!** chip above its chat box or `ghostex coordinator upgrade`.
   - **Work item topics**: Off by default (**Settings > Chat > Power User Flags**, `workItemTopics`).
   - **Continue worker threads after Ghostex closes**: Off by default (**Settings > Coordinators > Playbook**).
