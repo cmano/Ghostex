@@ -218,7 +218,7 @@ impl NativeChatView {
                 .object()
                 .get("coordinatorPillHidden")
                 .and_then(Value::as_bool)
-                != Some(true)
+                == Some(false)
     }
 
     /// Toggles Coordinator mode on this draft, showing the coordinator first-message card and a

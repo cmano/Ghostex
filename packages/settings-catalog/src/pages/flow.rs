@@ -17,8 +17,6 @@ pub(crate) fn page(platform: Platform) -> Page {
                 "Flow",
                 vec![
                     row("islandsEnabled", "Ghostex Flow", "Your chats, terminals and web pages sit side by side, and you swipe through them. Every project in the sidebar has a strip of its own. Turn it off for Classic, the window with one chat and its tabs."),
-                    row(super::FLOW_FIT_PANES, "Fit all panes in the window", "Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even."),
-                    row(super::FLOW_TITLE_BAR, "Title bar above the panes", "macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it."),
                     // CDXC:Islands 2026-12-28 DECISION in apps/desktop/src/app/islands/close_window.rs: on by default. Where Ghostex draws the X itself (availability.rs).
                     row(super::FLOW_ASK_BEFORE_WINDOW_CLOSE, "Ask before closing the window", "With a pane in view, the X in the window's corner asks if you mean the window or only the pane. Alt+F4 and the taskbar close the window at once."),
                     row(super::FLOW_BACK_FORWARD, "Back and forward buttons", "Show Back and Forward in Flow, as in Classic. They go to the pane you were in before, in any project. They are at the top of the sidebar, or of the pane you are in while the sidebar is closed."),

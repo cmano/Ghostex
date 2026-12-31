@@ -49,7 +49,6 @@ use serde_json::{Value, json};
 use std::rc::Rc;
 
 const DEFAULT_PROMPT_AGENT: &str = "defaultPromptAgentId";
-const HIDE_GHOSTEX_AI: &str = "chiefHidden";
 const SHOW_ON_ALL_SPACES: &str = "chiefShowOnAllSpaces";
 /// Whether Chief of Staff adds GBots without asking (server/src/server/security_gates.rs).
 const CHIEF_ADDS_GBOTS: &str = "gbotsChiefAddsOnItsOwn";
@@ -430,18 +429,6 @@ impl AgentsTab {
         let section = search.section("homeFolder");
         let values = self.store.read(cx).values();
         let mut rows: Vec<AnyElement> = Vec::new();
-        if should_show_setting(&section, HIDE_GHOSTEX_AI, self.row_tier) {
-            rows.push(toggle_field(
-                self,
-                p,
-                HIDE_GHOSTEX_AI,
-                RowSpec::new("Hide Ghostex AI").description(
-                    "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.",
-                ),
-                values.bool(HIDE_GHOSTEX_AI),
-                cx,
-            ));
-        }
         // CDXC:Settings 2026-11-14 DECISION (AGENTS.md, Q3107): only matters with Spaces on.
         let spaces_on =
             ghostex_settings_catalog::spaces::enabled_with(|key| values.value(key).as_bool());

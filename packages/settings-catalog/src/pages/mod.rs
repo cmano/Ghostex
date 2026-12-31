@@ -13,6 +13,7 @@ mod collab;
 mod computer_use;
 mod connectors;
 mod coordinators;
+mod custom;
 mod debugging;
 mod dictation;
 mod extensions;
@@ -38,6 +39,8 @@ mod workspaces;
 
 pub use remote::{devices_page_title, DEVICES_PAGES};
 
+/// The page with the switches this build adds.
+pub const CUSTOM_PAGE: &str = "custom";
 /// The page with everything that only counts in Ghostex Flow.
 pub const FLOW_PAGE: &str = "flow";
 /// Whether Flow shows the Back and Forward buttons.
@@ -46,6 +49,8 @@ pub const FLOW_BACK_FORWARD: &str = "flowBackForwardButtons";
 pub const FLOW_FIT_PANES: &str = "flowFitPanes";
 
 /// Flow on macOS: a title bar above the panes, so no tab sits where macOS resizes the window.
+/// A chat alone in its pane shows a tab instead of a header.
+pub const FLOW_LONE_TAB: &str = "flowLoneTab";
 pub const FLOW_TITLE_BAR: &str = "flowTitleBar";
 /// Whether the window's own X asks first in Flow while panes are open.
 pub const FLOW_ASK_BEFORE_WINDOW_CLOSE: &str = "flowAskBeforeWindowClose";
@@ -57,6 +62,7 @@ pub fn pages(platform: Platform) -> Vec<Page> {
     vec![
         updates::page(),
         debugging::page(),
+        custom::page(),
         about::page(),
         actions::page(),
         broadcast_mode::page(),

@@ -10828,6 +10828,67 @@
       "agentWritable": false
     },
     {
+      "key": "flowFitPanes",
+      "title": "Fit all panes in the window",
+      "subtitle": "Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customLayout",
+      "sectionTitle": "Flow layout",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true
+    },
+    {
+      "key": "flowTitleBar",
+      "title": "Title bar above the panes",
+      "subtitle": "macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customLayout",
+      "sectionTitle": "Flow layout",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true,
+      "availability": "Only on macOS."
+    },
+    {
+      "key": "flowLoneTab",
+      "title": "Tab on a lone chat",
+      "subtitle": "A chat alone in its pane shows a tab, like a terminal, instead of a header.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customLayout",
+      "sectionTitle": "Flow layout",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true
+    },
+    {
+      "key": "chiefHidden",
+      "title": "Hide Ghostex AI",
+      "subtitle": "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customHidden",
+      "sectionTitle": "Hide",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true
+    },
+    {
+      "key": "coordinatorPillHidden",
+      "title": "Hide the Coordinator button",
+      "subtitle": "Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.",
+      "tab": "custom",
+      "tabTitle": "Custom",
+      "section": "customHidden",
+      "sectionTitle": "Hide",
+      "type": "boolean",
+      "default": true,
+      "agentWritable": true
+    },
+    {
       "key": "version",
       "title": "Version",
       "subtitle": "Ghostex app version.",
@@ -11656,31 +11717,6 @@
       "agentWritable": true
     },
     {
-      "key": "flowFitPanes",
-      "title": "Fit all panes in the window",
-      "subtitle": "Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even.",
-      "tab": "flow",
-      "tabTitle": "Flow",
-      "section": "flow",
-      "sectionTitle": "Flow",
-      "type": "boolean",
-      "default": false,
-      "agentWritable": true
-    },
-    {
-      "key": "flowTitleBar",
-      "title": "Title bar above the panes",
-      "subtitle": "macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it.",
-      "tab": "flow",
-      "tabTitle": "Flow",
-      "section": "flow",
-      "sectionTitle": "Flow",
-      "type": "boolean",
-      "default": false,
-      "agentWritable": true,
-      "availability": "Only on macOS."
-    },
-    {
       "key": "flowAskBeforeWindowClose",
       "title": "Ask before closing the window",
       "subtitle": "With a pane in view, the X in the window's corner asks if you mean the window or only the pane. Alt+F4 and the taskbar close the window at once.",
@@ -12084,18 +12120,6 @@
       "key": "coordinatorContinueWorkersAfterRestart",
       "title": "Continue worker threads after Ghostex closes",
       "subtitle": "Worker threads that were working when Ghostex or the computer closed continue by themselves when it starts again, compacting long ones first. Off, their coordinator asks you first with Continue and Not now.",
-      "tab": "coordinators",
-      "tabTitle": "Coordinators",
-      "section": "playbook",
-      "sectionTitle": "Playbook",
-      "type": "boolean",
-      "default": false,
-      "agentWritable": true
-    },
-    {
-      "key": "coordinatorPillHidden",
-      "title": "Hide the Coordinator button",
-      "subtitle": "Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.",
       "tab": "coordinators",
       "tabTitle": "Coordinators",
       "section": "playbook",
@@ -13339,18 +13363,6 @@
         }
       ],
       "agentWritable": false
-    },
-    {
-      "key": "chiefHidden",
-      "title": "Hide Ghostex AI",
-      "subtitle": "Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.",
-      "tab": "agents",
-      "tabTitle": "Agents",
-      "section": "homeFolder",
-      "sectionTitle": "Home folder",
-      "type": "boolean",
-      "default": false,
-      "agentWritable": true
     },
     {
       "key": "chiefShowOnAllSpaces",

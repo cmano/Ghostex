@@ -281,7 +281,7 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     // CDXC:Chief 2026-11-08 DECISION: User (Q1910): New Chat asks first, with a Don't ask again box that turns this off.
     // CDXC:Chief 2026-12-24 DECISION: User (Q56, Q57): Ghostex AI stands at Home, the first Space, which replaces "should remain top of the space that it's a part of" of 2026-11-08; showing it on top of all Spaces stays a setting, off by default.
     ("chiefShowOnAllSpaces", J::Bool(false)),
-    ("chiefHidden", J::Bool(false)),
+    ("chiefHidden", J::Bool(true)),
     // CDXC:Chief 2026-11-08 DECISION: User (Q1915): agents Ghostex starts in the home folder are kept out of secret folders (server/src/agents/home_secret_folders.rs). Paths start with ~/ or are absolute; a missing one costs nothing.
     (
         "homeSecretFolders",
@@ -883,7 +883,7 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     ("coordinatorContinueWorkersAfterRestart", J::Bool(false)),
     // CDXC:Coordinators 2026-12-24 SEE-ALSO: finished workers close by themselves unless this is turned off; the user decision is in server/src/coordinators/finished_workers.rs.
     ("closeFinishedWorkers", J::Bool(true)),
-    ("coordinatorPillHidden", J::Bool(false)),
+    ("coordinatorPillHidden", J::Bool(true)),
     // CDXC:Coordinators 2026-12-10 SEE-ALSO: per-project Reply-length check and Coordinator reminders switches (GitHub #1534), `{ "<projectId>": { replyLengthCheck, replyMaxLines, replyMaxChars, reminders } }`; empty is the recommended setup (server/src/coordinators/project_checks.rs holds the decision).
     ("coordinatorChecksByProject", J::Obj(&[])),
     ("chatQuietViewChats", J::Bool(true)),
@@ -1052,9 +1052,10 @@ pub const DEFAULT_GHOSTEX_SETTINGS: &[(&str, J)] = &[
     // Flow's Back and Forward buttons (pages/flow.rs).
     (crate::pages::FLOW_BACK_FORWARD, J::Bool(false)),
     // Flow keeps every pane in view (pages/flow.rs).
-    (crate::pages::FLOW_FIT_PANES, J::Bool(false)),
+    (crate::pages::FLOW_FIT_PANES, J::Bool(true)),
+    (crate::pages::FLOW_LONE_TAB, J::Bool(true)),
     // Flow has a title bar above its panes (pages/flow.rs).
-    (crate::pages::FLOW_TITLE_BAR, J::Bool(false)),
+    (crate::pages::FLOW_TITLE_BAR, J::Bool(true)),
     // The X in the window's corner asks first (pages/flow.rs).
     (crate::pages::FLOW_ASK_BEFORE_WINDOW_CLOSE, J::Bool(true)),
     ("gxAirEnabled", J::Bool(false)),

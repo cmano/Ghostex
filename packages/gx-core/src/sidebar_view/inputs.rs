@@ -881,7 +881,8 @@ impl SidebarSettings {
                 "chiefShowOnAllSpaces",
                 defaults.chief_show_on_all_spaces,
             ),
-            chief_hidden: boolean("chiefHidden", defaults.chief_hidden),
+            // On unless turned off (Settings > Custom).
+            chief_hidden: boolean("chiefHidden", true),
             active_projects: boolean(
                 ghostex_settings_catalog::spaces::ACTIVE_PROJECTS_KEY,
                 defaults.active_projects,

@@ -107,7 +107,7 @@ impl GhostexGpuiApp {
         cx: &mut gpui::Context<Self>,
     ) -> Option<AnyElement> {
         if !chief_row_shown(snapshot.bots_mode || snapshot.gbots_mode)
-            || snapshot.hud["settings"]["chiefHidden"].as_bool() == Some(true)
+            || snapshot.hud["settings"]["chiefHidden"].as_bool() != Some(false)
         {
             return None;
         }

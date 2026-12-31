@@ -15,8 +15,8 @@ use super::super::search::{should_show_section, should_show_setting};
 use super::super::store::SettingsStore;
 use super::swipe_keys::{Refused, SwipeKeysPage};
 use ghostex_settings_catalog::{
-    FLOW_ASK_BEFORE_WINDOW_CLOSE, FLOW_BACK_FORWARD, FLOW_FIT_PANES, FLOW_PAGE, FLOW_TITLE_BAR,
-    Platform, built_in_extensions, swipe_keys,
+    FLOW_ASK_BEFORE_WINDOW_CLOSE, FLOW_BACK_FORWARD, FLOW_PAGE, Platform, built_in_extensions,
+    swipe_keys,
 };
 use gpui::{
     AnyElement, AnyView, App, AppContext as _, Context, Entity, IntoElement, Render, Window,
@@ -83,10 +83,7 @@ impl FlowTab {
         let spec = RowSpec::new(row.title.clone())
             .description(row.subtitle.clone())
             .keyed(&values, key);
-        let spec = match key == FLOW_ASK_BEFORE_WINDOW_CLOSE
-            || key == FLOW_FIT_PANES
-            || key == FLOW_TITLE_BAR
-        {
+        let spec = match key == FLOW_ASK_BEFORE_WINDOW_CLOSE {
             true => spec.dependent(),
             false => spec,
         };
@@ -145,19 +142,6 @@ impl Render for FlowTab {
         let mut rows: Vec<AnyElement> = Vec::new();
         if should_show_setting(&switches, SWITCH, None) {
             rows.extend(self.switch_row(SWITCH, cx));
-        }
-        if self.store.read(cx).bool(SWITCH)
-            && !hidden.contains(&FLOW_FIT_PANES)
-            && should_show_setting(&switches, FLOW_FIT_PANES, None)
-        {
-            rows.extend(self.switch_row(FLOW_FIT_PANES, cx));
-        }
-        if cfg!(target_os = "macos")
-            && self.store.read(cx).bool(SWITCH)
-            && !hidden.contains(&FLOW_TITLE_BAR)
-            && should_show_setting(&switches, FLOW_TITLE_BAR, None)
-        {
-            rows.extend(self.switch_row(FLOW_TITLE_BAR, cx));
         }
         // It does nothing in Classic, so it is there only while Flow is on.
         if self.store.read(cx).bool(SWITCH)

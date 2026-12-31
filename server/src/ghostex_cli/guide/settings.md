@@ -438,6 +438,17 @@ How to use this file:
 
 - **Show debug UI controls** `debuggingMode` (boolean, default false): Show diagnostic logs. From the next start, also opens Chromium's DevTools port (9334) for developer tools.
 - **Diagnostic logs** `diagnosticLogging` (structured value; change it in Settings, not with `ghostex settings set`): Pick the areas to log while you reproduce an issue, and when logging turns off. Warnings, errors, and crashes are always captured.
+## Custom (tab `custom`)
+
+### Flow layout
+
+- **Fit all panes in the window** `flowFitPanes` (boolean, default true): Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even.
+- **Title bar above the panes** `flowTitleBar` (boolean, default true): macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it. Only on macOS.
+- **Tab on a lone chat** `flowLoneTab` (boolean, default true): A chat alone in its pane shows a tab, like a terminal, instead of a header.
+### Hide
+
+- **Hide Ghostex AI** `chiefHidden` (boolean, default true): Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.
+- **Hide the Coordinator button** `coordinatorPillHidden` (boolean, default true): Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.
 ## About (tab `about`)
 
 ### About
@@ -512,8 +523,6 @@ How to use this file:
 ### Flow
 
 - **Ghostex Flow** `islandsEnabled` (boolean, default false): Your chats, terminals and web pages sit side by side, and you swipe through them. Every project in the sidebar has a strip of its own. Turn it off for Classic, the window with one chat and its tabs.
-- **Fit all panes in the window** `flowFitPanes` (boolean, default false): Panes share the window and never scroll out of view. Double-click a tab to give its pane more room, and again to make them all even.
-- **Title bar above the panes** `flowTitleBar` (boolean, default false): macOS resizes the window on a double click in the top strip. A title bar there keeps your tabs out of it. Only on macOS.
 - **Ask before closing the window** `flowAskBeforeWindowClose` (boolean, default true): With a pane in view, the X in the window's corner asks if you mean the window or only the pane. Alt+F4 and the taskbar close the window at once. Only on Windows and Linux.
 - **Back and forward buttons** `flowBackForwardButtons` (boolean, default false) [power user flag]: Show Back and Forward in Flow, as in Classic. They go to the pane you were in before, in any project. They are at the top of the sidebar, or of the pane you are in while the sidebar is closed.
 ### Moving around
@@ -556,7 +565,6 @@ How to use this file:
 ### Playbook
 
 - **Continue worker threads after Ghostex closes** `coordinatorContinueWorkersAfterRestart` (boolean, default false): Worker threads that were working when Ghostex or the computer closed continue by themselves when it starts again, compacting long ones first. Off, their coordinator asks you first with Continue and Not now.
-- **Hide the Coordinator button** `coordinatorPillHidden` (boolean, default false): Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.
 - **Close finished workers** `closeFinishedWorkers` (boolean, default true): A worker's chat closes by itself two hours after it finishes. Its coordinator first gets anything still open and asks you what it can't settle. Pinned chats and chats with unmerged work stay open, and a closed chat opens again with its history.
 - **Customize coordinator** `orchestratorPlaybook` (Settings UI row without a settings key; use `ghostex settings open`): Switch between Ghostex Coordinator v2 and a Custom Coordinator, edit playbook sections, extra and worker rules, reply-length and reminder guards, per project or for all projects, or edit as markdown files.
 - **How coordinators work** `coordinatorFlowPage` (Settings UI row without a settings key; use `ghostex settings open`): A short page on what a coordinator does for you, in your browser.
@@ -700,7 +708,6 @@ New, and off until you turn it on. A chat changes over the next time it starts, 
 - **Pick up where you left off after a restart** `agentResumeHooks` (Settings UI row without a settings key; use `ghostex settings open`): Session resume hooks. Claude Code, Codex and OpenCode need no hook: Ghostex follows them from the files they write themselves. Other agents use a hook so Ghostex can capture their native session id and resume the exact conversation after sleep, reload, or app restart. Install one agent's hook on its own page, every missing one here with Install, or remove every Ghostex hook with Uninstall all in the ⋯ menu.
 ### Home folder
 
-- **Hide Ghostex AI** `chiefHidden` (boolean, default false): Take Ghostex AI off the sidebar and Flow. Turn this off to bring it back.
 - **Show Ghostex AI on all Spaces** `chiefShowOnAllSpaces` (boolean, default false) [power user flag]: Show Ghostex AI at the top of every Space. Off, it is only at Home, the first Space.
 - **Ghostex AI may add GBots on its own** `gbotsChiefAddsOnItsOwn` (boolean, default true) [power user flag]: With GBots on, Ghostex AI adds a GBot when a job needs one and tells you in a card you can undo. Off, it asks you before adding each one.
 - **Folders agents can't read in your home folder** `homeSecretFolders` (structured value; change it in Settings, not with `ghostex settings set`) [power user flag]: Agents Ghostex starts in your home folder are kept out of these folders and files. Claude Code's file tools and every Codex command are held to the list; Claude's shell commands and other agents are not.

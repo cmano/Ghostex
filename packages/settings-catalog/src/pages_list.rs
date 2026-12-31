@@ -8,6 +8,7 @@
 pub const SETTINGS_PAGES: &[&str] = &[
     "updates",
     "experience",
+    crate::pages::CUSTOM_PAGE,
     "theme",
     "sidebarLook",
     "sidebar",

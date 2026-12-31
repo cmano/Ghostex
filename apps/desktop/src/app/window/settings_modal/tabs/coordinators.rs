@@ -688,18 +688,6 @@ impl CoordinatorsTab {
                 cx,
             ));
         }
-        if visible("coordinatorPillHidden") {
-            rows.push(toggle_field(
-                self,
-                p,
-                "coordinatorPillHidden",
-                RowSpec::new("Hide the Coordinator button")
-                    .description("Take the Coordinator button off new chats. You can still start a coordinator from the New session and project menus.")
-                    .keyed(&values, "coordinatorPillHidden"),
-                values.bool("coordinatorPillHidden"),
-                cx,
-            ));
-        }
         if visible("closeFinishedWorkers") {
             rows.push(toggle_field(
                 self,

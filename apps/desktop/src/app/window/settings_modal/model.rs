@@ -43,6 +43,8 @@ pub(crate) enum SettingsTabId {
     /// Broadcast Mode (id `broadcastMode`): what Ghostex hides while the screen is shared
     /// (tabs/broadcast_mode.rs), the Interface group's last page.
     BroadcastMode,
+    /// Custom (id `custom`): the switches this build adds (tabs/custom.rs).
+    Custom,
     /// Flow (id `flow`): turning Ghostex Flow on and every setting that only counts in it
     /// (tabs/flow.rs), wherever Flow exists.
     Flow,
@@ -136,6 +138,8 @@ pub(crate) enum RailTier {
     Updates,
     /// General on its own, right under Updates.
     Experience,
+    /// Custom on its own, under General.
+    Custom,
     /// Themes, Sidebar, Sessions, Flow, Broadcast Mode (CDXC:Settings 2026-11-18 at
     /// `SettingsTabId::tier`).
     Interface,
@@ -163,9 +167,10 @@ pub(crate) enum RailTier {
 
 impl RailTier {
     /// The rail's entries in order.
-    pub(crate) const ALL: [RailTier; 12] = [
+    pub(crate) const ALL: [RailTier; 13] = [
         RailTier::Updates,
         RailTier::Experience,
+        RailTier::Custom,
         RailTier::Interface,
         RailTier::Working,
         RailTier::Input,
@@ -183,6 +188,7 @@ impl RailTier {
         match self {
             RailTier::Updates => Some(SettingsTabId::Updates),
             RailTier::Experience => Some(SettingsTabId::Experience),
+            RailTier::Custom => Some(SettingsTabId::Custom),
             RailTier::Accounts => Some(SettingsTabId::Accounts),
             RailTier::About => Some(SettingsTabId::About),
             _ => None,
@@ -194,6 +200,7 @@ impl RailTier {
         match self {
             RailTier::Updates => "updates",
             RailTier::Experience => "experience",
+            RailTier::Custom => "custom",
             RailTier::About => "about",
             RailTier::Interface => "interface",
             RailTier::Working => "working",
@@ -210,9 +217,11 @@ impl RailTier {
     /// The short label shown under the icon in the narrow icon rail.
     pub(crate) fn short_label(self) -> &'static str {
         match self {
-            RailTier::Updates | RailTier::Experience | RailTier::Accounts | RailTier::About => {
-                self.single_page().map_or("", SettingsTabId::title)
-            }
+            RailTier::Updates
+            | RailTier::Experience
+            | RailTier::Custom
+            | RailTier::Accounts
+            | RailTier::About => self.single_page().map_or("", SettingsTabId::title),
             RailTier::Interface => "Interface",
             RailTier::Working => "Working",
             RailTier::Input => "Input",
@@ -227,9 +236,11 @@ impl RailTier {
     /// The group's full name, which screen readers hear for its rail button and its page list.
     pub(crate) fn title(self) -> &'static str {
         match self {
-            RailTier::Updates | RailTier::Experience | RailTier::Accounts | RailTier::About => {
-                self.short_label()
-            }
+            RailTier::Updates
+            | RailTier::Experience
+            | RailTier::Custom
+            | RailTier::Accounts
+            | RailTier::About => self.short_label(),
             RailTier::Interface => "Interface",
             RailTier::Working => "Working",
             RailTier::Input => "Input",
@@ -246,9 +257,11 @@ impl RailTier {
     /// CDXC:Settings 2026-12-28 DECISION: User: "icon for \"system\" in settings should be different than current one, i would like the icon of the current OS". System wears the logo of the system Ghostex runs on, a Linux distribution's own where Ghostex has it, and in the browser the serving computer's (`system_icon` in host_name.rs). It was the bell, which Notifications has too.
     pub(crate) fn icon(self) -> &'static str {
         match self {
-            RailTier::Updates | RailTier::Experience | RailTier::Accounts | RailTier::About => {
-                self.single_page().map_or("", SettingsTabId::icon)
-            }
+            RailTier::Updates
+            | RailTier::Experience
+            | RailTier::Custom
+            | RailTier::Accounts
+            | RailTier::About => self.single_page().map_or("", SettingsTabId::icon),
             RailTier::Interface => "modals/settings/palette.svg",
             RailTier::Working => "modals/settings/message-circle.svg",
             RailTier::Input => "modals/settings/keyboard.svg",
@@ -265,9 +278,10 @@ impl SettingsTabId {
     /// The rail order across all its entries (CDXC:Settings 2026-12-05 at `RailTier`). Pages the
     /// shell filters (Collab while uninstalled, OS Integration, Connectors, the built-in
     /// extensions' pages while off) leave the rail while hidden.
-    pub(crate) const RAIL_ORDER: [SettingsTabId; 56] = [
+    pub(crate) const RAIL_ORDER: [SettingsTabId; 57] = [
         SettingsTabId::Updates,
         SettingsTabId::Experience,
+        SettingsTabId::Custom,
         SettingsTabId::Theme,
         // CDXC:Settings 2026-12-07 DECISION (#1353, in the settings catalog's general/sidebar.rs `sidebar_look`): the Sidebar page sits right before Sidebar & Sessions.
         SettingsTabId::SidebarLook,
@@ -368,6 +382,7 @@ impl SettingsTabId {
         match self {
             SettingsTabId::Updates => RailTier::Updates,
             SettingsTabId::Experience => RailTier::Experience,
+            SettingsTabId::Custom => RailTier::Custom,
             SettingsTabId::About => RailTier::About,
             // CDXC:Settings 2026-11-18 DECISION:
             // User (Q4153 and Q4154's note): the Interface page is four focused pages "under a new section in the sidebar called interface", where Interface was: Themes (themes, colours and glass in one place, keeping the `theme` id), Text & Fonts, Size & Zoom and Window & Layout. Supersedes Interface as one page in the top group (Q2510, 2026-11-11, above). Since 2026-12-28 only Themes is left of the four: the rows of the other three are on General (CDXC:Settings in the settings catalog's layout.rs).
@@ -480,6 +495,7 @@ impl SettingsTabId {
             SettingsTabId::Theme => "theme",
             SettingsTabId::BroadcastMode => "broadcastMode",
             SettingsTabId::Flow => ghostex_settings_catalog::FLOW_PAGE,
+            SettingsTabId::Custom => ghostex_settings_catalog::CUSTOM_PAGE,
             SettingsTabId::Integrations => "integrations",
             SettingsTabId::BrowserUse => "browserUse",
             SettingsTabId::ComputerUse => "computerUse",
@@ -606,6 +622,7 @@ impl SettingsTabId {
             SettingsTabId::Theme => "Themes",
             SettingsTabId::BroadcastMode => "Broadcast Mode",
             SettingsTabId::Flow => "Flow",
+            SettingsTabId::Custom => "Custom",
             SettingsTabId::Integrations => "Integrations",
             SettingsTabId::BrowserUse => "Browser Use",
             SettingsTabId::ComputerUse => "Computer Use",
@@ -668,6 +685,7 @@ impl SettingsTabId {
             SettingsTabId::Theme => "modals/settings/palette.svg",
             SettingsTabId::BroadcastMode => "titlebar/broadcast.svg",
             SettingsTabId::Flow => "titlebar/islands.svg",
+            SettingsTabId::Custom => "modals/settings/adjustments-horizontal.svg",
             SettingsTabId::Integrations => "modals/settings/tools.svg",
             SettingsTabId::BrowserUse => "modals/settings/browser.svg",
             SettingsTabId::ComputerUse => "modals/settings/device-laptop.svg",
@@ -1160,6 +1178,7 @@ mod tests {
             [
                 ("Updates", "Updates", vec!["Updates"]),
                 ("General", "General", vec!["General"]),
+                ("Custom", "Custom", vec!["Custom"]),
                 (
                     "Interface",
                     "Interface",

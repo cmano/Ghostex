@@ -14,6 +14,7 @@ pub(crate) mod cloud_boxes;
 pub(crate) mod collab;
 pub(crate) mod connectors;
 pub(crate) mod coordinators;
+pub(crate) mod custom;
 pub(crate) mod customize_coordinator_modal;
 pub(crate) mod debugging;
 pub(crate) mod extensions;
@@ -102,6 +103,7 @@ pub(crate) fn settings_tab_view(
         SettingsTabId::Hotkeys => hotkeys::hotkeys_tab_view(store, cx),
         SettingsTabId::Theme => theme::theme_tab_view(store, window, cx),
         SettingsTabId::BroadcastMode => broadcast_mode::broadcast_mode_tab_view(store, cx),
+        SettingsTabId::Custom => custom::custom_tab_view(store, cx),
         SettingsTabId::Flow => flow::flow_tab_view(store, cx),
         SettingsTabId::OpenTargets => open_targets::open_targets_tab_view(store, window, cx),
         SettingsTabId::Beads => beads::beads_tab_view(store, cx),
