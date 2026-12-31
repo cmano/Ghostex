@@ -384,6 +384,20 @@ impl IslandsStage {
                         .child(icon)
                         .child(title(face, TEXT * scale))
                         .children(face.dot.map(|color| dot(color, scale)))
+                        // CDXC:Islands 2026-12-30 DECISION:
+                        // User: a pane whose only content shows as a header, a chat on its own, expands on a double click of it as a tab does.
+                        // Only its name takes this, so a double click on one of the header's buttons does not.
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(move |stage, event: &MouseDownEvent, window, cx| {
+                                cx.stop_propagation();
+                                let what = match event.click_count == 2 {
+                                    true => DragSource::Tab(id, 0),
+                                    false => DragSource::Tile(id),
+                                };
+                                stage.grab(what, event, window, cx);
+                            }),
+                        )
                 } else {
                     let page =
                         page.map_or(0.0, |_| page_controls_least(annotate) + outside_room + GAP);
@@ -415,15 +429,9 @@ impl IslandsStage {
             .gap(at_scale(GAP))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(move |stage, event: &MouseDownEvent, window, cx| {
+                cx.listener(move |stage, event, window, cx| {
                     cx.stop_propagation();
-                    // CDXC:Islands 2026-12-30 DECISION:
-                    // User: a pane whose only content shows as a header, a chat on its own, expands on a double click of it as a tab does.
-                    let what = match alone && event.click_count == 2 {
-                        true => DragSource::Tab(id, 0),
-                        false => DragSource::Tile(id),
-                    };
-                    stage.grab(what, event, window, cx);
+                    stage.grab(DragSource::Tile(id), event, window, cx);
                 }),
             )
             .on_mouse_down(
